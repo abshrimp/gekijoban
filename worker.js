@@ -2,11 +2,28 @@ import pools from './pools.json' with {type:'json'}
 const initial=[23,17,9]
 const enc=s=>new TextEncoder().encode(s)
 const b64=b=>btoa(String.fromCharCode(...b)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
-async function seal(key,ids){
- const iv=crypto.getRandomValues(new Uint8Array(12))
- return b64([...iv,...new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new Uint8Array(ids)))])
+// 共有IDは英数字6文字。作品番号22ビット（8+7+7）に検査用の0を12ビット足し、鍵付きのFeistel変換で並べ替える
+// 番号の割り当ては固定なので、作品を末尾に追加しても既存の共有リンクは変わらない（上限 256・128・128 件）
+const abc='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',HALF=2**17
+const mix=async(mac,round,x)=>new DataView(await crypto.subtle.sign('HMAC',mac,new Uint8Array([round,x>>>16,x>>>8,x]))).getUint32(0)%HALF
+async function seal(mac,[a,b,c]){
+ const n=(a*2**14+b*2**7+c)*2**12
+ let l=Math.floor(n/HALF),r=n%HALF
+ for(let i=0;i<6;i++)[l,r]=[r,l^await mix(mac,i,r)]
+ let v=l*HALF+r,s=''
+ for(let i=0;i<6;i++){s=abc[v%62]+s;v=Math.floor(v/62)}
+ return s
 }
-async function open(key,s){
+async function unseal(mac,s){
+ const v=[...s].reduce((n,c)=>n*62+abc.indexOf(c),0)
+ if(v>=HALF*HALF)return null
+ let l=Math.floor(v/HALF),r=v%HALF
+ for(let i=5;i>=0;i--)[l,r]=[r^await mix(mac,i,l),l]
+ const n=l*HALF+r,k=Math.floor(n/2**12),ids=[k>>>14,k>>>7&127,k&127]
+ return n%2**12===0&&ids.every((x,i)=>x<pools[i].length)?ids:null
+}
+// 以前の42文字の共有リンク（/r/…）を読むためだけに残している
+async function openOld(key,s){
  if(!/^[a-zA-Z0-9_-]{42}$/.test(s))return null
  try{
  const b=Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/').concat('==')),x=>x.charCodeAt(0))
@@ -51,22 +68,25 @@ export default {async fetch(req,env){
  const bad=()=>new Response('無効なリンクです。',{status:404})
  if(!env.RESULT_KEY||env.RESULT_KEY.length<32)return new Response('RESULT_KEY is missing',{status:503})
  const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc(env.RESULT_KEY)), 'AES-GCM',false,['encrypt','decrypt'])
+ const mac=await crypto.subtle.importKey('raw',enc('share-id:'+env.RESULT_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+ const open=s=>/^[0-9A-Za-z]{6}$/.test(s)?unseal(mac,s):openOld(key,s)
  if(path==='/draw'&&req.method==='POST'){
  if(req.headers.get('Content-Type')!=='application/json'||Number(req.headers.get('content-length'))>200)return bad()
  const input=await req.json().catch(()=>null)
  if(!input)return bad()
- const old=input.token?await open(key,input.token):initial
+ const old=input.token?await open(String(input.token)):initial
  if(!old)return bad()
  const ids=old.map((x,i)=>draw(pools[i].length,x))
- return Response.json({ids,token:await seal(key,ids)},{headers:{'Cache-Control':'no-store'}})
+ return Response.json({ids,token:await seal(mac,ids)},{headers:{'Cache-Control':'no-store'}})
  }
  if(!['GET','HEAD'].includes(req.method))return bad()
- const m=path.match(/^\/r\/([\w-]{42})(\.png)?$/)
+ const m=path.match(/^\/(?:r\/(?=[\w-]{42}(?:\.|$)))?([0-9A-Za-z]{6}|[\w-]{42})(\.png)?$/)
  if(!m&&path!=='/'&&path!=='/card.png')return bad()
- const token=m?.[1]||'',ids=token?await open(key,token):initial
+ const given=m?.[1]||'',ids=given?await open(given):initial
  if(!ids)return bad()
  if(m?.[2]||path==='/card.png')return png(asset,ids)
- const url=origin+path,img=token?url+'.png':origin+'/card.png'
+ const token=given?await seal(mac,ids):''
+ const url=origin+'/'+token,img=token?url+'.png':origin+'/card.png'
  const title='劇場版 '+pools[0][ids[0]]+' '+pools[1][ids[1]]+pools[2][ids[2]]
  const html=await (await asset('page.txt')).text()
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')

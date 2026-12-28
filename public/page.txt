@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#170609">
+<meta charset="utf-8"><script>if(location.pathname!=='/')history.replaceState(null,'','/')</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWZN53G5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#170609">
 <title>劇場版スロット</title>
 <meta name="description" content="3つのリールを回して、架空の映画タイトルを作ろう。全588,528通りの劇場版スロット。">
 <meta property="og:title" content="劇場版スロット"><meta property="og:description" content="3つのリールで、架空の映画タイトルが決まる。"><meta property="og:type" content="website">
@@ -95,8 +102,7 @@ h1{white-space:nowrap;font-size:min(7.1vw,4.6svh,44px)}@media(max-width:760px){h
 /* スマホは「回す」を1段目いっぱいに、再生・シェア・コピーを2段目に */
 @media(max-width:510px){.actions{--side:clamp(43px,12.5vw,52px);height:auto;flex-wrap:wrap;gap:13px 9px;margin-top:clamp(24px,4svh,40px)}.actions>*{height:var(--side)!important}.actions #spin{flex:1 0 100%;height:clamp(50px,15vw,62px)!important;font-size:21px}.actions #spin svg{max-width:none}.tell{font-size:15px}}
 .window{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}.window[aria-disabled=true]{opacity:1}
-.window .out{position:absolute;right:clamp(7px,1.2vw,13px);bottom:clamp(5px,.8vw,9px);width:clamp(11px,1.5vw,15px);height:clamp(11px,1.5vw,15px);stroke-width:2.2;opacity:.42;pointer-events:none;transition:opacity .16s}
-.running .out{opacity:0}@media(hover:hover){.window:hover .out{opacity:.95}}.window:active{filter:brightness(.94)}
+@media(hover:hover){.window:hover{filter:brightness(1.05)}}.window:active{filter:brightness(.94)}
 .keys .window:focus{outline:3px solid #efb340;outline-offset:-4px}
 </style></head>
 <body>
@@ -105,7 +111,7 @@ h1{white-space:nowrap;font-size:min(7.1vw,4.6svh,44px)}@media(max-width:760px){h
 <div><button class="round audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="round" id="about" aria-label="遊び方と出典"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 18v.2"/></svg></button></div></header>
 <main>
 <h1><svg viewBox="0 0 160 56" aria-hidden="true"><path d="M0 28L92 26V30ZM30 17L92 19V21ZM30 39L92 35V37ZM121 3L128 20L147 21L132 33L137 52L121 41L105 52L110 33L95 21L114 20Z"/></svg><span>劇場版スロット</span><svg viewBox="0 0 160 56" aria-hidden="true"><path d="M0 28L92 26V30ZM30 17L92 19V21ZM30 39L92 35V37ZM121 3L128 20L147 21L132 33L137 52L121 41L105 52L110 33L95 21L114 20Z"/></svg></h1>
-<div class="machine"><div class="bulbs" aria-hidden="true"></div><div class="bank"><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg></a><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg></a><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg></a></div></div>
+<div class="machine"><div class="bulbs" aria-hidden="true"></div><div class="bank"><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i></a><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i></a><a class="window" target="_blank" rel="noopener"><div class="track" aria-hidden="true"></div><i class="pin"></i></a></div></div>
 <div class="actions">
 <button id="spin"><svg viewBox="0 0 24 24" stroke-width="2.3"><path d="M21 10A9 9 0 0 0 6 5L3 8m0-6v6h6M3 14a9 9 0 0 0 15 5l3-3m0 6v-6h-6"/></svg>回す</button>
 <button hidden class="round" id="play" title="再生" aria-label="結果を再生"><svg viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z"/></svg></button><button class="tell" id="tell" aria-label="Xに投稿"><svg viewBox="0 0 24 24"><path d="M2 2h6l5.2 7L19.4 2H22l-7.6 8.7L22.7 22h-6.1l-5.7-7.6L4.2 22H1.6l8.1-9.3zm3.3 1.7 12.1 16.6h2.3L7.2 3.7z"/></svg>でシェア</button>
@@ -149,7 +155,7 @@ function publish(){
  const text=title();$('#live').textContent=text;
  reels.forEach((r,i)=>{const name=wiki[i][ids[i]]||pools[i][ids[i]];r.href='https://ja.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));r.title=name.replaceAll('_',' ')+'（Wikipedia）';r.setAttribute('aria-label',pools[i][ids[i]]+'の元作品をWikipediaで開く')});
  const intent=new URL('https://x.com/intent/post');intent.searchParams.set('text',text+'\n#劇場版スロット');
- intent.searchParams.set('url',location.origin+(token?'/r/'+token:'/'));
+ intent.searchParams.set('url',location.origin+'/'+token);
  postUrl=intent.href;play.hidden=!token;
 }
 function start(){ids.forEach((n,i)=>fill(i,[n]));publish()}
@@ -177,7 +183,8 @@ async function roll(){
   clickFX(i);fill(i,[n])
  }));
  ids=next;
- token=newToken;history.replaceState(null,'','/r/'+token);publish();queueFilm();
+ token=newToken;publish();queueFilm();
+ gtag('event','slot_spin');
  }catch{start();$('#toast').textContent='抽選できませんでした。もう一度お試しください。'
  }finally{busy=false;if(!reels[0].href)publish();controls.forEach(x=>x.removeAttribute('aria-disabled'));document.body.classList.remove('running')}
 }
@@ -283,11 +290,28 @@ function stopFilm(){
 // ---- タイトル上映（WebGL2） ----
 // cuts: 作品名 → 副題の前半 → 副題の後半 → 暗転 → 完成ロゴ。効果音も同じ時刻を使う
 const cuts=[.15,1.8,2.65,3.5,3.8],filmLength=8;
-const tones=[
- {glow:[1,.55,.2],sky:[.045,.07,.17],low:[.17,.055,.018],mid:[.93,.56,.17],high:[1,.94,.74]},
- {glow:[.36,.66,1],sky:[.02,.075,.17],low:[.03,.065,.15],mid:[.43,.62,.86],high:[.95,.99,1]},
- {glow:[1,.27,.1],sky:[.085,.03,.10],low:[.17,.02,.02],mid:[.93,.33,.12],high:[1,.88,.66]}
-];
+// ロゴの見た目。m=劇場版 w=作品名 p=副題の前半 n=後半（それぞれ上端と下端の色）、multi=副題を1文字ずつ塗り分け
+// line=縁取り2色、edge=縁の太さ、day=昼の空、metal=彫金。鍵は themeOf が選ぶ
+const looks={
+ mystery:{m:['#fff3c4','#ffd34d'],w:['#a5ecff','#2f8bff'],p:['#ff8a5c','#d90d31'],n:['#fff685','#ff9a08'],line:['#fff3d6','#0d1550'],edge:[.03,.078],skew:0,
+  glow:[.22,.48,1],spark:[1,.35,.3],sky:[.04,.10,.34],low:[.02,.03,.12],mid:[.2,.3,.75],high:[1,.97,.86],ground:[.008,.01,.035]},
+ adventure:{m:['#fff48a','#ffae0d'],w:['#fff48a','#ff8c1a'],p:['#6fdcff','#1470e8'],n:['#ff9675','#ec2440'],multi:[['#6bdcff','#1272ea'],['#ff9674','#ec2440'],['#fff47a','#ffab00'],['#b4f060','#18a04a'],['#ffc163','#fb6a10'],['#ffa6da','#ea3f95']],line:['#fff8e2','#14307f'],edge:[.04,.09],skew:0,play:1,
+  glow:[1,.86,.45],spark:[1,.4,.6],sky:[.05,.42,1.25],low:[.03,.07,.25],mid:[.25,.45,.95],high:[1,.98,.88],ground:[.03,.20,.10],day:1},
+ battle:{m:['#ffe98a','#ffb01f'],w:['#ffd08a','#f2441d'],p:['#fff58a','#ff7d05'],n:['#ffe34f','#e80f22'],line:['#2b0407','#ffc936'],wall:'#a32a0a',both:1,edge:[.036,.066],skew:.13,
+  glow:[1,.3,.07],spark:[1,.8,.2],sky:[.24,.03,.05],low:[.12,.01,.01],mid:[.75,.2,.05],high:[1,.92,.6],ground:[.02,.004,.006]},
+ fantasy:{m:['#fff7c0','#ffc6e0'],w:['#fffbc2','#ffb27d'],p:['#a4fbe6','#2191f0'],n:['#ffc2ee','#8a46f2'],line:['#fff5fb','#2a1268'],edge:[.03,.078],skew:0,
+  glow:[1,.46,.78],spark:[.35,1,.95],sky:[.10,.16,.52],low:[.05,.02,.15],mid:[.5,.3,.9],high:[1,.95,1],ground:[.015,.012,.06]},
+ gold:{metal:1,m:['#ffe9b0','#ffe9b0'],w:['#ffe9b0','#ffe9b0'],p:['#ffd76a','#ffd76a'],n:['#ffd76a','#ffd76a'],line:['#000','#000'],edge:[0,0],skew:0,
+  glow:[1,.55,.2],spark:[1,.8,.4],sky:[.045,.07,.17],low:[.17,.055,.018],mid:[.93,.56,.17],high:[1,.94,.74],ground:[.006,.006,.012]}
+};
+const rgb=h=>{h=h.slice(1);if(h.length<6)h=[...h].map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+// 副題の元になった映画の雰囲気に合わせる。結果ごとに決まるので、共有先でも同じ見た目になる
+function themeOf(){
+ const guess=name=>/コナン|ルパン|HUNTER|コードギアス/.test(name)?'mystery':/ドラえもん|しんちゃん|アンパンマン|妖怪|ONE_PIECE|トトロ|ポニョ/.test(name)?'adventure':/ドラゴンボール|ガンダム|ゲノセクト|ゼクロム|ボルケニオン|ミュウツー/.test(name)?'battle':/ポケット|ジラーチ|ハウル|まどか|千尋|アリエッティ|錬金術師/.test(name)?'fantasy':'gold';
+ const [p,n]=[1,2].map(i=>guess(wiki[i][ids[i]]||pools[i][ids[i]])),k=(ids[0]*7+ids[1]*3+ids[2])%10;
+ return k<6?n:k<8?p:Object.keys(looks)[(ids[0]+ids[1])%5]
+}
+let look=looks.gold;
 const CELL=256,EM=188,glyphs=new Map();
 // 1文字を距離場にし、彫り込みの法線（RG）・高さ（B）・輪郭（A）を作る
 function carve(ch){
@@ -316,13 +340,13 @@ function carve(ch){
   return f.map(Math.sqrt)
  };
  const din=field(true),dout=field(false);
- let h=din;
- for(let k=0;k<4;k++){const s=h.slice();for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;s[i]=(h[i]*4+(h[i-1]+h[i+1]+h[i-n]+h[i+n])*2+h[i-n-1]+h[i-n+1]+h[i+n-1]+h[i+n+1])/16}h=s}
+ const smooth=(h,times)=>{for(let k=0;k<times;k++){const s=h.slice();for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;s[i]=(h[i]*4+(h[i-1]+h[i+1]+h[i-n]+h[i+n])*2+h[i-n-1]+h[i-n+1]+h[i+n-1]+h[i+n+1])/16}h=s}return h};
+ const h=smooth(din,4),far=smooth(dout,6);
  const out=new Uint8Array(n*n*4);
  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){
   const i=y*n+x,o=i*4;
   out[o]=127.5-(h[i+1]-h[i-1])*60;out[o+1]=127.5+(h[i+n]-h[i-n])*60;
-  out[o+2]=Math.min(255,h[i]*11);out[o+3]=Math.max(0,Math.min(255,127.5+(din[i]-dout[i])*10))
+  out[o+2]=Math.min(255,h[i]*11);out[o+3]=Math.max(0,Math.min(255,127.5+(din[i]-dout[i]+(dout[i]-far[i])*Math.min(1,Math.max(0,(dout[i]-2)/3)))*5))
  }
  // 字面の幅で詰める。全角のままだと仮名の間が空いてロゴに見えない
  const item={data:out,w:/\s/.test(ch)?.34:Math.min(ink/EM*squeeze+.075,1.06),stretch:1};
@@ -331,11 +355,11 @@ function carve(ch){
 const kanji=/[\u3400-\u9fff々〆]/,noHead=/[ーっゃゅょぁぃぅぇぉッャュョァィゥェォ、。!?！？・…:\-)）】」』]/;
 const script=c=>kanji.test(c)?0:/[ぁ-ん]/.test(c)?1:/[ァ-ヶー]/.test(c)?2:/[A-Za-z0-9.]/.test(c)?3:4;
 // 漢字は大きく仮名は控えめ、つなぎの助詞は小さく
-function weigh(text,particle){
+function weigh(text,particle,part='w',from=0){
  const a=Array.from(text);
- return a.map((ch,i)=>({ch,s:particle&&i===a.length-1&&/[のとへ]/.test(ch)?.7:script(ch)===1?.88:script(ch)===2?.95:1}))
+ return a.map((ch,i)=>({ch,part,i:from+i,s:particle&&i===a.length-1&&/[のとへ]/.test(ch)?.7:script(ch)===1?.88:script(ch)===2?.95:1}))
 }
-const measure=a=>a.reduce((n,x)=>n+carve(x.ch).w*x.s,0);
+const advance=g=>(carve(g.ch).w+look.edge[1]*.62)*g.s,measure=a=>a.reduce((n,x)=>n+advance(x),0);
 // 指定の枠で文字が最大になる改行を選ぶ。単語の途中は避ける
 function wrap(a,w,h,max,lead=1.12,prefer=-1){
  let best;
@@ -363,8 +387,8 @@ function place(lines,size,top,out,row,{lead=1.12,track=0}={}){
   let x=-width/2;
   const y=top-size/2-k*size*lead;
   for(const g of line){
-   const w=carve(g.ch).w*g.s*size;
-   if(g.ch.trim())out.push({ch:g.ch,x:x+w/2,y:y-(1-g.s)*size*.34,s:g.s*size,row,u:(x+w/2)/Math.max(.01,width)});
+   const w=advance(g)*size;
+   if(g.ch.trim())out.push({ch:g.ch,x:x+w/2,y:y-(1-g.s)*size*.34,s:g.s*size,row,part:g.part,i:g.i,u:(x+w/2)/Math.max(.01,width)});
    x+=w+track*size
   }
  });
@@ -373,24 +397,24 @@ function place(lines,size,top,out,row,{lead=1.12,track=0}={}){
 // 座標は画面の高さを2、中心を0とする
 function compose(aspect){
  const [work,pre,noun]=pools.map((p,i)=>p[ids[i]]),W=aspect*2,tall=aspect<.9,wide=Math.min(W*.88,3.1);
- const one=(text,h,max)=>{
-  const a=weigh(text),f=wrap(a,wide*.87,h,max,1.08),size=Math.min(f.size,.78),out=[];
+ const one=(text,h,max,part)=>{
+  const a=weigh(text,false,part),f=wrap(a,wide*.87,h,max,1.08),size=Math.min(f.size,.78),out=[];
   place(f.lines,size,size*(1+(f.lines.length-1)*1.08)/2,out,0,{lead:1.08});return out
  };
  const first=[],wa=weigh(work),wf=wrap(wa,wide*.92,tall?.62:.5,tall?3:2,1.16),ws=Math.min(wf.size,tall?.24:.3);
  const wh=ws*(1+(wf.lines.length-1)*1.16),small=Math.min(.115,ws*.62,W*.1);
  let y=(wh+small*1.75)/2;
- place([weigh('劇場版')],small,y,first,0,{track:.62});
+ place([weigh('劇場版',false,'m')],small,y,first,0,{track:.62});
  place(wf.lines,ws,y-small*1.75,first,1,{lead:1.16});
- const last=[],head=weigh(pre,true),body=weigh(noun),all=[...head,...body];
- const tf=wrap(all,wide,tall?.86:.8,tall?3:2,1.02,head.length),ts=Math.min(tf.size,tall?.4:.47);
+ const lead=1.02+look.edge[1]*1.3,last=[],head=weigh(pre,true,'p'),body=weigh(noun,false,'n',head.length),all=[...head,...body];
+ const tf=wrap(all,wide,tall?.9:.84,tall?3:2,lead,head.length),ts=Math.min(tf.size,tall?.4:.47);
  const lf=wrap(wa,wide*.86,tall?.34:.2,tall?2:1,1.14),ls=Math.min(lf.size,tall?.15:.165,ts*.6),lm=Math.min(.085,ls*.66);
- const th=ts*(1+(tf.lines.length-1)*1.02),lh=ls*(1+(lf.lines.length-1)*1.14),gap=Math.max(ts*.17,ls*.42);
+ const th=ts*(1+(tf.lines.length-1)*lead),lh=ls*(1+(lf.lines.length-1)*1.14),gap=Math.max(ts*.17,ls*.42);
  y=(th+lh+lm*1.75+gap)/2+.075;
- place([weigh('劇場版')],lm,y,last,0,{track:.7});
+ place([weigh('劇場版',false,'m')],lm,y,last,0,{track:.7});
  y=place(lf.lines,ls,y-lm*1.75,last,1,{lead:1.14,track:.03});
- place(tf.lines,ts,y-gap,last,2,{lead:1.02});
- return [first,one(pre,.95,tall?3:2),one(noun,1.12,tall?3:2),last]
+ place(tf.lines,ts,y-gap,last,2,{lead});
+ return [first,one(pre,.95,tall?3:2,'p'),one(noun,1.12,tall?3:2,'n'),last]
 }
 const noiseGL=`
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -399,33 +423,37 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=mat2(1.6,
 const headGL='#version 300 es\nprecision highp float;in vec2 uv;out vec4 o;';
 const shaders={
  glyph:[`#version 300 es
- in vec4 a;in vec3 b;out vec2 q;out float k;void main(){gl_Position=a;q=b.xy;k=b.z;}`,
+ in vec4 a;in vec3 b,ink;out vec2 q;out float k0;out vec3 v;void main(){gl_Position=a;q=b.xy;k0=b.z;v=ink;}`,
  `#version 300 es
- precision highp float;in vec2 q;in float k;out vec4 o;uniform sampler2D A;
- void main(){vec4 v=texture(A,q);float e=max(fwidth(v.a)*.75,.012),c=smoothstep(.5-e,.5+e,v.a);o=vec4(v.rgb,1)*c*k;}`],
+ precision highp float;in vec2 q;in float k0;in vec3 v;out vec4 o;uniform sampler2D A;uniform float mode;uniform vec2 edge;
+ float cut(float d,float at,float e){return smoothstep(at-e,at+e,d);}
+ void main(){float small=step(1.5,k0),k=k0-2.*small;vec4 t=texture(A,q);float e=max(fwidth(t.a)*.75,.006),c=cut(t.a,.5,e);
+  if(mode<.5)o=vec4(t.rgb,1)*c*k;else if(mode<1.5)o=vec4(v,1)*c*k;
+  else o=vec4(cut(t.a,.5-edge.x*3.686,e)*(1.-small),cut(t.a,.5-edge.y*3.686,e),0,1)*k;}`],
  scene:[0,headGL+`
- uniform sampler2D G;uniform vec2 res,L,van;uniform float t,land,power,depth,key,seed;uniform vec3 glow,sky,low,mid,high;`+noiseGL+`
+ uniform sampler2D G,C,O;uniform vec2 res,L,van;uniform float t,land,power,depth,key,seed,day,metal;uniform vec3 glow,sky,low,mid,high,ground,line1,line2,wallc;`+noiseGL+`
  float ridge(float x,float k){return -.86+.07*(4.-k)+.17*exp(-(x-.25+k*.13)*(x-.25+k*.13)*1.3)*(1.-k*.12)+.16*(fbm(vec2(x*(1.5+k*.35)+k*19.+seed,k*3.))-.5)+.035*(noise(vec2(x*17.+k*31.,k))-.5);}
  vec3 smoke(vec2 p){
   float d=length((p-L)*vec2(.62,1.));
   float f=fbm(p*1.5+vec2(t*.10,-t*.05)+seed),g=fbm(p*3.1+f*1.7-vec2(t*.13,0));
-  return sky*.16*(.4+g)+glow*power*(exp(-d*2.3)*(.16+1.05*f*g*1.7)+.52*exp(-d*7.));}
+  return sky*mix(vec3(.2),vec3(.95),day)*(.45+g*.9)+vec3(day*.75)*smoothstep(.46,.75,f)*.7+glow*power*(exp(-d*2.3)*(.16+1.05*f*g*1.7)+.52*exp(-d*7.));}
  vec3 vista(vec2 p){
   float hy=-.62,up=p.y-hy,sd=length((p-L)*vec2(.55,1.));
-  vec3 c=mix(sky*.9,sky*.3,smoothstep(0.,1.5,up));
+  vec3 c=mix(mix(sky*.9,sky*.8+vec3(.35,.4,.35),day),sky*mix(.3,.62,day),smoothstep(0.,1.5,up));
   vec2 cell=floor(p*95.);float st=hash(cell);vec2 off=fract(p*95.)-.5-(vec2(hash(cell+4.),hash(cell+9.))-.5)*.6;
-  c+=vec3(.8,.9,1)*smoothstep(.985,1.,st)*exp(-dot(off,off)*70.)*smoothstep(.2,.9,up)*(.6+.4*sin(t*3.+st*900.));
+  c+=vec3(.8,.9,1)*smoothstep(.985,1.,st)*exp(-dot(off,off)*70.)*smoothstep(.2,.9,up)*(.6+.4*sin(t*3.+st*900.))*(1.-day);
   float cl=fbm(vec2(p.x*1.1+t*.018,p.y*4.2+p.x*.3)+seed),cd=smoothstep(.42,.8,cl);
-  c=mix(c,sky*.3,cd*.45);
+  c=mix(c,mix(sky*.3,vec3(1.7),day),cd*mix(.45,.8,day));
   c+=glow*power*(1.35*exp(-sd*2.5)+.42*exp(-abs(up)*4.8));
   c+=mix(glow,high,.35)*power*cd*exp(-sd*1.9)*.75;
   c+=high*power*1.9*exp(-sd*11.);
   for(int i=0;i<5;i++){float k=float(i),y=ridge(p.x*(1.-k*.015)+t*.0025*(k+1.),k),m=smoothstep(-.003,.003,y-p.y);
-   vec3 r=mix(glow*power*.34*exp(-abs(p.x-L.x)*.8)+sky*.5,vec3(.006,.006,.012),pow((k+1.)/5.,.55));
+   vec3 r=mix(glow*power*.34*exp(-abs(p.x-L.x)*.8)+sky*.5,ground,pow((k+1.)/5.,.55));
    r+=glow*power*.55*exp(-max(y-p.y,0.)*70.)*exp(-abs(p.x-L.x)*1.3)*(1.-k*.18);
    float mist=(1.-smoothstep(0.,.16,p.y-y+.16))*fbm(vec2(p.x*2.6+t*.05+k*5.,p.y*7.));
    c=mix(c,r+glow*power*mist*.16*(1.-k*.2),m);}
   return c;}
+ vec3 ink(vec3 x){return -log(1.-min(x,.965))/1.25;}
  vec3 env(vec3 r){float y=r.y+.10*sin(r.x*5.+1.);
   vec3 c=mix(low*.7,low*2.+mid*.12,smoothstep(-1.,-.12,y));
   c=mix(c,mid*.92,smoothstep(-.22,.08,y));c=mix(c,high*1.12,smoothstep(.05,.34,y)*(1.-smoothstep(.42,.72,y)));
@@ -438,9 +466,11 @@ const shaders={
   c*=1.-.62*sh/12.*land;
   // 奥行き：消失点の手前まで輪郭をたどって側面を作る
   float side=0.,at=1.;
-  for(int i=16;i>0;i--){float s=float(i)/16.,a=texture(G,uv-v*s*depth).a;if(a>.5)at=s;side=max(side,a);}
-  vec3 wall=mix(mid*.42,low*.3,sqrt(at))+glow*power*.10*at;
+  for(int i=16;i>0;i--){float s=float(i)/16.,a=texture(O,uv-v*s*depth).g;if(a>.5)at=s;side=max(side,a);}
+  vec3 wall=metal>.5?mix(mid*.42,low*.3,sqrt(at))+glow*power*.10*at:ink(wallc*mix(.72,.34,at));
   c=mix(c,wall,side);
+  vec2 rim2=texture(O,uv).rg;
+  if(metal<.5){c=mix(c,ink(line2)*(1.+.25*power*smoothstep(.6,-.4,length(L-p))),rim2.g);c=mix(c,ink(line1),rim2.r);}
   vec4 g=texture(G,uv);
   if(g.a>.003){
    vec3 q=g.rgb/g.a;vec2 n2=q.xy*2.-1.;
@@ -454,9 +484,18 @@ const shaders={
    float rim=1.-smoothstep(.0,.11,q.z);vec2 w=normalize(L-p+1e-4);
    m+=mix(glow,high,.55)*rim*power*(.22+.85*max(0.,dot(normalize(n2+1e-4),w)))*exp(-length(L-p)*.65);
    float lit=land>.5?1.4:clamp(.16+power*.95,0.,1.1);
+   if(metal<.5){
+    // 塗りの色を主役にして、面取りの陰影・上半分のつや・走る光だけを重ねる
+    vec4 f=texture(C,uv);vec3 base=f.rgb/max(f.a,.003);
+    float bevel=1.-smoothstep(.12,.42,q.z),tilt=dot(normalize(vec3(n2*.9,.8)),normalize(vec3(-.4,.8,.55)));
+    vec3 z=base*(1.+(tilt-.55)*.62*(.35+.65*bevel));
+    z=mix(z,vec3(1),.42*bevel*smoothstep(.72,1.,tilt));
+    z=mix(z,vec3(1),clamp(exp(-s*s*30.)*.62+exp(-s*s*3.)*.10,0.,.75));
+    m=ink(clamp(z,0.,1.));lit=land>.5?1.:clamp(.22+power*.95,0.,1.);
+   }
    c=mix(c,m*lit,g.a);
   }
-  o=vec4(1.-exp(-c*1.25),1);}`],
+  o=vec4(1.-exp(-c*1.25),metal>.5?1.:1.-.86*max(rim2.g,side));}`],
  spark:[`#version 300 es
  in vec4 a;in vec2 b;uniform float t,aspect,born,force;uniform vec2 from;out vec2 q;out vec2 k;
  vec2 at(float s){float th=a.x*6.2832,sp=.25+a.y*2.1;float e=(1.-exp(-s*2.3))/2.3;
@@ -470,17 +509,18 @@ const shaders={
   float life=a.w<.5?exp(-s*(.8+a.z))*step(.001,s)*min(1.,force):.5*(.6+.4*sin(s*7.+a.x*50.));
   k=vec2(life,a.z);}`,
  `#version 300 es
- precision highp float;in vec2 q,k;out vec4 o;uniform sampler2D G;uniform vec3 glow,high;uniform float gain;
- void main(){float d=max(0.,1.-dot(q,q));o=vec4(mix(glow,high,d*d*(.35+.65*k.x))*d*k.x*gain*1.5*(1.-.9*texelFetch(G,ivec2(gl_FragCoord.xy),0).a),0);}`],
- bright:[0,headGL+`uniform sampler2D A;uniform vec2 px;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++)c+=texture(A,uv+px*(vec2(i&1,i>>1)-.5)).rgb*.25;float l=max(c.r,max(c.g,c.b));o=vec4(c*smoothstep(.42,.95,l),1);}`],
+ precision highp float;in vec2 q,k;out vec4 o;uniform sampler2D G;uniform vec3 glow,high,spark;uniform float gain;
+ void main(){float d=max(0.,1.-dot(q,q));o=vec4(mix(mix(glow,spark,step(.5,fract(k.y*13.))),high,d*d*(.35+.65*k.x))*d*k.x*gain*1.5*(1.-.9*texelFetch(G,ivec2(gl_FragCoord.xy),0).g),0);}`],
+ bright:[0,headGL+`uniform sampler2D A;uniform vec2 px;void main(){vec3 c=vec3(0);for(int i=0;i<4;i++){vec4 v=texture(A,uv+px*(vec2(i&1,i>>1)-.5));c+=v.rgb*v.a*.25;}float l=max(c.r,max(c.g,c.b));o=vec4(c*smoothstep(.42,.95,l),1);}`],
  blur:[0,headGL+`uniform sampler2D A;uniform vec2 px;void main(){vec3 c=texture(A,uv).rgb*.1964;float w[4]=float[](.2969,.0945,.0104,.0003);float x[4]=float[](1.411,3.294,5.176,7.06);for(int i=0;i<4;i++)c+=(texture(A,uv+px*x[i]).rgb+texture(A,uv-px*x[i]).rgb)*w[i];o=vec4(c,1);}`],
  rays:[0,headGL+`uniform sampler2D A;uniform vec2 at;uniform float reach;void main(){vec3 c=vec3(0);float s=0.;for(int i=0;i<14;i++){float f=float(i)/14.,w=1.-f*.75;c+=texture(A,mix(uv,at,f*reach)).rgb*w;s+=w;}o=vec4(c/s,1);}`],
- final:[0,headGL+`uniform sampler2D A,B,R,S;uniform vec2 res;uniform vec3 glow;uniform float t,ray,streak,flash,fade,split;`+noiseGL+`
+ final:[0,headGL+`uniform sampler2D A,B,R,S;uniform vec2 res;uniform vec3 glow;uniform float t,ray,streak,flash,fade,split,bloom,vivid;`+noiseGL+`
  void main(){vec2 d=uv-.5;float r2=dot(d,d);vec2 s=d*(split+.0025*r2*4.);
   vec3 c=vec3(texture(A,uv-s).r,texture(A,uv).g,texture(A,uv+s).b);
-  vec3 add=texture(B,uv).rgb*.55+texture(R,uv).rgb*ray+texture(S,uv).rgb*mix(glow,vec3(1),.25)*streak;
+  vec3 add=texture(B,uv).rgb*bloom+texture(R,uv).rgb*ray+texture(S,uv).rgb*mix(glow,vec3(1),.25)*streak;
   c=1.-(1.-c)*exp(-add);
-  c+=(glow*.55+.45)*flash;c*=1.-r2*.85;
+  c=max(vec3(0),mix(vec3(dot(c,vec3(.3,.59,.11))),c,vivid));
+  c+=(glow*.55+.45)*flash;c*=1.-r2*mix(.85,.45,step(bloom,.3));
   c+=(hash(uv*res+fract(t*7.)*91.)-.5)*.038;
   o=vec4(c*fade,1);}`]
 };
@@ -495,7 +535,7 @@ function boot(cv){
  for(const [name,src] of Object.entries(shaders)){
   const p=gl.createProgram();
   [src[0]||full,src[1]].forEach((s,i)=>{const h=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h)});
-  gl.bindAttribLocation(p,0,'a');gl.bindAttribLocation(p,1,'b');gl.linkProgram(p);
+  gl.bindAttribLocation(p,0,'a');gl.bindAttribLocation(p,1,'b');gl.bindAttribLocation(p,2,'ink');gl.linkProgram(p);
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(name+gl.getProgramInfoLog(p));
   const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const x=gl.getActiveUniform(p,i);u[x.name]=[gl.getUniformLocation(p,x.name),x.type]}
   prog[name]={p,u}
@@ -503,7 +543,7 @@ function boot(cv){
  const mesh=(data,attrs,stride,usage)=>{const vao=gl.createVertexArray(),buf=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   attrs.forEach(([i,n,off])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride*4,off*4)});return {vao,buf}};
  const quad=mesh(new Float32Array([-1,-1,3,-1,-1,3]),[[0,2,0]],2);
- const text=mesh(null,[[0,4,0],[1,3,4]],7),sparks=[];
+ const text=mesh(null,[[0,4,0],[1,3,4],[2,3,7]],10),sparks=[];
  for(let i=0;i<420;i++){const s=[Math.random(),Math.random(),Math.random(),i<330?0:1];for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])sparks.push(...s,x,y)}
  const spark=mesh(new Float32Array(sparks),[[0,4,0],[1,2,4]],6);
  const tex=()=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
@@ -530,11 +570,12 @@ function boot(cv){
 }
 const ease=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},settle=x=>1-Math.exp(-Math.max(0,x));
 function spectacle(){
- const cv=$('#dust'),kit=boot(cv);
+ const cv=$('#dust'),kit=boot(cv);look=looks[themeOf()];
+ [look.w,look.p,look.n].forEach((c,i)=>$('#scene').children[i].style.color=c[0]);
  cinema.classList.toggle('plain',!kit);filmStart=performance.now();
  if(!kit)return;
  const {gl,text,spark,atlas,target,use,pass}=kit,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const tone=tones[Math.floor(Math.random()*3)],turn=Math.random()<.5?-1:1,seed=Math.random()*40;
+ const tone={glow:look.glow,sky:look.sky,low:look.low,mid:look.mid,high:look.high,spark:look.spark,ground:look.ground,day:look.day||0,metal:look.metal||0,line1:rgb(look.line[0]),line2:rgb(look.line[1]),wallc:rgb(look.wall||look.line[1]),edge:look.edge},turn=Math.random()<.5?-1:1,seed=Math.random()*40;
  let shots,shape,slots,scale=1,slow=0,prev=0;
  const chars=[...new Set(Array.from('劇場版'+pools.map((p,i)=>p[ids[i]]).join('')).filter(c=>c.trim()))];
  const rows=Math.ceil(chars.length/8);
@@ -567,12 +608,13 @@ function spectacle(){
   };
   const verts=[];
   if(!dark)for(const g of shots[k]){
-   let a=1,z=0,spin=0,dy=0;
+   let a=1,z=0,spin=0;
    if(k===0&&!calm){const wait=.12+Math.abs(g.u)*.75+(g.row?.22:0),q=settle((s-wait)*4.2);a=ease(0,.4,s-wait);z=-.9*(1-q);spin=(1-q)*g.u*1.5}
    if(k===3&&g.row<2&&!calm){const wait=.42+(g.row?.16:0)+Math.abs(g.u)*.3,q=settle((s-wait)*7);a=ease(0,.22,s-wait);z=.55*(1-q)}
    if(a<=0)continue;
-   const [tu,tv]=slots.get(g.ch),r=g.s*CELL/EM/2,co=Math.cos(spin),si=Math.sin(spin),e=.5/CELL;
-   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[...project(g.x+i*r*co,g.y+dy+j*r,z+i*r*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a]);
+   const [tu,tv]=slots.get(g.ch),r=g.s*CELL/EM/2,co=Math.cos(spin),si=Math.sin(spin),e=.5/CELL,play=look.play&&(g.part==='p'||g.part==='n')?1:0,lean=play*[.07,-.05,.03,-.08,.06][g.i%5],hop=play*[.02,-.025,.01,.03,-.02][g.i%5]*g.s,cl=Math.cos(lean),sl=Math.sin(lean);
+   const paint=(look.multi&&play?look.multi[g.i%look.multi.length]:look[g.part]).map(rgb);
+   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=(i*cl-j*sl+j*look.skew)*r,Y=(i*sl+j*cl)*r,h=(j+1)/2*1.36-.18;return [...project(g.x+X*co,g.y+hop+Y,z+X*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a+(!look.both&&(g.part==='m'||g.part==='w')?2:0),...paint[1].map((v,q)=>v+(paint[0][q]-v)*h)]});
    verts.push(...v[0],...v[1],...v[2],...v[0],...v[2],...v[3])
   }
   const land=k===3?1:0,L=land?[turn*.05,-.60]:k?[turn*(k===1?-.55:.55)*Math.min(1,aspect),.12]:[0,.03];
@@ -580,20 +622,25 @@ function spectacle(){
   if(dark)power=0;
   const values={...tone,res:[W,H],L,van:[L[0]*.4,land?-.35:-.1],t,land,power,depth:land?.036+.03*impact:.085,seed,
    key:k===0?-2.2+(t-.6)*3.2:k<3?turn*(-1.8+s*4.2):s<1.5?-2.4+s*3.6:-2.6+(s-2.1)*3.1};
-  const G=target('G',W,H),A=target('A',W,H),qw=Math.max(2,W>>2),qh=Math.max(2,H>>2);
-  use('glyph',G,{A:atlas});gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  if(verts.length){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(text.vao);gl.bindBuffer(gl.ARRAY_BUFFER,text.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,verts.length/7);gl.disable(gl.BLEND)}
+  const G=target('G',W,H),C=target('C',W,H),O=target('O',W,H),A=target('A',W,H),qw=Math.max(2,W>>2),qh=Math.max(2,H>>2);
+  gl.bindBuffer(gl.ARRAY_BUFFER,text.buf);if(verts.length)gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
+  [G,C,O].forEach((out,mode)=>{
+   use('glyph',out,{A:atlas,mode,edge:look.edge});gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   if(!verts.length)return;
+   gl.enable(gl.BLEND);gl.blendEquation(mode===2?gl.MAX:gl.FUNC_ADD);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+   gl.bindVertexArray(text.vao);gl.drawArrays(gl.TRIANGLES,0,verts.length/10);gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.BLEND)
+  });
   if(dark){gl.bindFramebuffer(gl.FRAMEBUFFER,A.fbo);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)}
   else{
-   pass('scene',A,{...values,G:G.tex});
-   if(!calm){use('spark',A,{...tone,G:G.tex,t,aspect,born:k===3?cuts[4]:k?cuts[k]:.95,force:k===3?1.25:.8,from:land?[0,-.1]:L,gain:k===3&&s<0?0:1});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(spark.vao);gl.drawArrays(gl.TRIANGLES,0,2520);gl.disable(gl.BLEND)}
+   pass('scene',A,{...values,G:G.tex,C:C.tex,O:O.tex});
+   if(!calm){use('spark',A,{...tone,G:O.tex,t,aspect,born:k===3?cuts[4]:k?cuts[k]:.95,force:k===3?1.25:.8,from:land?[0,-.1]:L,gain:k===3&&s<0?0:1});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(spark.vao);gl.drawArrays(gl.TRIANGLES,0,2520);gl.disable(gl.BLEND)}
   }
   const b=pass('bright',target('b',qw,qh),{A:A.tex,px:[2/W,2/H]}),at=[L[0]/aspect*.5+.5,L[1]*.5+.5];
   const r1=pass('rays',target('r1',qw,qh),{A:b.tex,at,reach:.92}),r2=pass('rays',target('r2',qw,qh),{A:r1.tex,at,reach:.12});
   const s1=pass('blur',target('s1',qw,qh),{A:b.tex,px:[3/qw,0]}),s2=pass('blur',target('s2',qw,qh),{A:s1.tex,px:[11/qw,0]});
   const m1=pass('blur',target('m1',qw,qh),{A:b.tex,px:[1.2/qw,0]}),m2=pass('blur',target('m2',qw,qh),{A:m1.tex,px:[0,1.2/qh]});
   const flash=calm||dark||hit<0?0:k===3?.85*Math.exp(-s*13):k?.32*Math.exp(-s*20):0;
-  pass('final',null,{A:A.tex,B:m2.tex,R:r2.tex,S:s2.tex,res:[W,H],glow:tone.glow,t,ray:.85+1.3*impact,streak:.30+1.5*impact,flash,split:calm?0:.010*impact,
+  pass('final',null,{A:A.tex,B:m2.tex,R:r2.tex,S:s2.tex,res:[W,H],glow:tone.glow,t,ray:(.85+1.3*impact)*(look.day?.22:1),streak:(.30+1.5*impact)*(look.day?.2:1),bloom:look.day?.16:.55,vivid:look.metal?1:look.day?1.38:1.22,flash,split:calm?0:.010*impact,
    fade:calm?1:ease(cuts[0],.7,t)*(1-ease(filmLength-.75,filmLength-.1,t))});
   if(!calm)frame=requestAnimationFrame(render)
   else window.addEventListener('resize',()=>{if(cinema.open)render(performance.now())},{once:true})
@@ -636,7 +683,6 @@ function showFilm(){
  cinema.showModal();sizeScene();spectacle();trailer(filmStart);timer=setTimeout(()=>cinema.querySelector('button').click(),filmLength*1000)
 };
 start();resize();new ResizeObserver(resize).observe($('.bank'));document.fonts.ready.then(()=>{resize();});
-if(location.pathname!=='/')history.replaceState(null,'','/');
 
 </script></body><!-- Noto Serif CJK JP, subset. Copyright: 2010-2012, Google Corporation
 License: SIL-1.1
