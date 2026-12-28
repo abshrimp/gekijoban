@@ -1,4 +1,5 @@
 import {readFileSync as read} from 'node:fs'
+import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import worker from './worker.js'
 const pools=JSON.parse(read('pools.json'))
@@ -23,3 +24,5 @@ const legacy=Buffer.from([...iv,...new Uint8Array(await crypto.subtle.encrypt({n
 assert((await (await call('/r/'+legacy)).text()).includes(JSON.stringify({ids,token})))
 assert.equal((await call('/r/'+legacy+'.png')).status,200)
 assert((await (await call('/se.bin')).arrayBuffer()).byteLength>1e5)
+// 効果音を差し替えたら URL の番号も変える（ブラウザに残った古いファイルとのずれを防ぐ）
+assert(page.includes("fetch('/se.bin?"+createHash('sha256').update(read('public/se.bin')).digest('hex').slice(0,8)+"')"))

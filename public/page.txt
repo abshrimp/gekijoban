@@ -249,7 +249,7 @@ const clips={impact1:[0.0,1.7],impact2:[1.82,2.15],impact3:[4.076,3.2],buun:[7.3
 let sprite;
 const loadSound=async()=>{
  try{
- const res=await fetch('/se.bin');if(!res.ok)return;
+ const res=await fetch('/se.bin?482b5095');if(!res.ok)return;
  const buf=await new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(await res.arrayBuffer()),d=buf.getChannelData(0),rate=buf.sampleRate;
  // 音の山が立ち上がる位置を測り、鳴らしたい時刻にぴったり合わせる
  for(const c of Object.values(clips)){
