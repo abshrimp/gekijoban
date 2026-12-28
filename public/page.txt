@@ -37,10 +37,9 @@ h1 svg{width:1.95em;height:.72em;stroke:none;fill:var(--gold)}h1 svg:last-child{
 .window:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 4px 10px #4f1d0040,inset 0 -3px 8px #41170035;background:linear-gradient(90deg,#925c233b,transparent 7%,transparent 93%,#925c233b)}
 .window:before,.pin{content:"";position:absolute;top:50%;transform:translateY(-50%);border:clamp(6px,1vw,11px) solid transparent;border-left-color:#ac1b18;left:0;z-index:1;pointer-events:none}
 .pin{left:auto;right:0;transform:translateY(-50%) scaleX(-1)}
-.track{height:var(--h);display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.track{height:var(--h);display:block;width:100%}
 .track span{height:var(--h);display:flex;justify-content:center;align-items:center;text-align:center;font:bold 40px/1.15 Marquee,"Yu Mincho",serif;white-space:nowrap;letter-spacing:.025em}
 .window:first-child{color:#80151b}
-.keys .window:focus{outline:3px solid #efb340;outline-offset:-4px}
 .actions{display:flex;justify-content:center;align-items:stretch;gap:14px;margin-top:clamp(30px,5svh,54px);width:min(94vw,560px);height:clamp(54px,7.6svh,68px)}
 .actions>*{border-radius:50px;font-weight:700;border:1px solid #d9ac6c;background:#180f11;box-shadow:0 4px #160709,0 7px 15px #13000599}
 #spin{flex:1.35;background:linear-gradient(#ef4231,#bd111d 65%,#ab101a);font-size:23px;color:#fff8df;border:2px solid #ffcc76;box-shadow:0 4px #740b0e,0 6px #42100b,inset 0 1px #ffa584,0 8px 20px #10050a9e;text-shadow:0 1px 2px #750a0d;letter-spacing:.1em}
@@ -57,7 +56,6 @@ dialog::backdrop{background:#090005c9}dialog h2{margin:0 0 16px;font:700 22px Ma
 h1{font-size:clamp(21px,4.5svh,44px)}
 .window:first-child .track{width:76%;margin-left:22%}
 .window:first-child b{position:absolute;left:4.5%;width:18%;top:50%;transform:translateY(-50%);font:700 min(3.7vw,3.5svh,30px) Marquee,serif;text-align:center;pointer-events:none;border:1px solid;border-radius:3px;padding:3px 0}
-.window:first-child{cursor:pointer}
 [hidden]{display:none!important}
 #play{height:100%;aspect-ratio:1;width:auto;background:linear-gradient(#ffeabe,#e2a754);color:#400c09;border-color:#fff2c6}
 #play svg{fill:currentColor;stroke:none;width:40%}
@@ -103,14 +101,14 @@ h1{white-space:nowrap;font-size:min(7.1vw,4.6svh,44px)}@media(max-width:760px){h
 <div><button class="round audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="round" id="about" aria-label="遊び方と出典"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 18v.2"/></svg></button></div></header>
 <main>
 <h1><svg viewBox="0 0 160 56" aria-hidden="true"><path d="M0 28L92 26V30ZM30 17L92 19V21ZM30 39L92 35V37ZM121 3L128 20L147 21L132 33L137 52L121 41L105 52L110 33L95 21L114 20Z"/></svg><span>劇場版スロット</span><svg viewBox="0 0 160 56" aria-hidden="true"><path d="M0 28L92 26V30ZM30 17L92 19V21ZM30 39L92 35V37ZM121 3L128 20L147 21L132 33L137 52L121 41L105 52L110 33L95 21L114 20Z"/></svg></h1>
-<div class="machine"><div class="bulbs" aria-hidden="true"></div><div class="bank"><div class="window" tabindex="0" role="button"><div class="track" aria-hidden="true"></div><i class="pin"></i></div><div class="window" tabindex="0" role="button"><div class="track" aria-hidden="true"></div><i class="pin"></i></div><div class="window" tabindex="0" role="button"><div class="track" aria-hidden="true"></div><i class="pin"></i></div></div></div>
+<div class="machine"><div class="bulbs" aria-hidden="true"></div><div class="bank" role="img"><div class="window"><div class="track" aria-hidden="true"></div><i class="pin"></i></div><div class="window"><div class="track" aria-hidden="true"></div><i class="pin"></i></div><div class="window"><div class="track" aria-hidden="true"></div><i class="pin"></i></div></div></div>
 <div class="actions">
 <button id="spin"><svg viewBox="0 0 24 24" stroke-width="2.3"><path d="M21 10A9 9 0 0 0 6 5L3 8m0-6v6h6M3 14a9 9 0 0 0 15 5l3-3m0 6v-6h-6"/></svg>回す</button>
 <button hidden class="round" id="play" title="再生" aria-label="結果を再生"><svg viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z"/></svg></button><button class="tell" id="tell" aria-label="Xに投稿"><svg viewBox="0 0 24 24"><path d="M2 2h6l5.2 7L19.4 2H22l-7.6 8.7L22.7 22h-6.1l-5.7-7.6L4.2 22H1.6l8.1-9.3zm3.3 1.7 12.1 16.6h2.3L7.2 3.7z"/></svg>でシェア</button>
 <button id="copy" class="round" aria-label="結果をコピー"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button></div>
 <div role="status" id="toast"></div><div class="sr" id="live" aria-live="polite"></div></main>
 <dialog><form method="dialog"><button class="round" aria-label="閉じる">✕</button></form><h2>劇場版スロット</h2><label style="display:flex;align-items:center;gap:9px;color:#ffdda4"><input id="autoplay" type="checkbox" checked style="width:18px;height:18px;accent-color:#a42d20">予告編を自動再生</label>
-<p>「回す」で3つのリールが回ります。好きな行を押すと、その行だけ引き直せます。</p>
+<p>「回す」で3つのリールが回ります。</p>
 <p>抽選後に予告編が流れます。三角のボタンで再上映できます。</p><p>「Xでシェア」で投稿画面が開きます。公開サイトからは、同じ結果を開けるリンクも付きます。</p>
 <small>実在するアニメ・漫画の作品名と、映画の副題を組み合わせた架空のタイトルです。<br>全588,528通り<br>出典　<a href="https://github.com/mediaarts-db/dataset" target="_blank" rel="noopener">メディア芸術データベース</a>・日本語版Wikipediaをもとに選定・加工<br>作成者　<a href="https://x.com/s__hrimp" target="_blank" rel="noopener">@s__hrimp</a>（X）</small></dialog>
 <dialog id="cinema" aria-label="タイトル上映"><button class="round" aria-label="閉じる">✕</button><button class="round audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><canvas id="dust"></canvas><div id="scene"><div></div><div></div><div></div></div></dialog><script>
@@ -143,31 +141,31 @@ function bulbs(){
 }
 function publish(){
  const text=title();$('#live').textContent=text;
- reels.forEach((r,i)=>r.setAttribute('aria-label',pools[i][ids[i]]+'を引き直す'));
+ $('.bank').setAttribute('aria-label',text);
  const intent=new URL('https://x.com/intent/post');intent.searchParams.set('text',text+'\n#劇場版スロット');
  intent.searchParams.set('url',location.origin+(token?'/r/'+token:'/'));
  postUrl=intent.href;play.hidden=!token;
 }
 function start(){ids.forEach((n,i)=>fill(i,[n]));publish()}
 function pick(i,skip){const n=Math.floor(Math.random()*(pools[i].length-1));return n>=skip?n+1:n}
-async function roll(only=-1){
+async function roll(){
  if(busy)return;wake();busy=true;clearTimeout(autoTimer);$('#toast').textContent='';document.body.classList.add('running');
- const controls=[...reels,spin,copy,tell,play];controls.forEach(x=>x.setAttribute('aria-disabled','true'));
+ const controls=[spin,copy,tell,play];controls.forEach(x=>x.setAttribute('aria-disabled','true'));
  try{
- const res=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,only}),signal:AbortSignal.timeout(12000)});
+ const res=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Error();
  const {ids:next,token:newToken}=await res.json();
- if(!matchMedia("(prefers-reduced-motion:reduce)").matches)motor(only<0?1.93:.97);
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)motor(1.93);
  await Promise.all(next.map(async (n,i)=>{
   if(n===ids[i])return;
   const t=reels[i].firstElementChild;
   if(t.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const count=only<0?11+i*5:10, seq=[ids[i]];
+   const count=11+i*5, seq=[ids[i]];
    while(seq.length<count)seq.push(pick(i,seq.at(-1)));
    if(seq.at(-1)===n)seq.pop();seq.push(n);
    fill(i,seq);
    const end=-(seq.length-1)*100;
-   const anim=t.animate([{transform:'translateY(0)',easing:'cubic-bezier(.35,0,.52,1)',offset:0},{transform:'translateY('+(end-6)+'%)',offset:.92,easing:'ease-out'},{transform:'translateY('+end+'%)'}],{duration:only<0?1130+i*400:970});
+   const anim=t.animate([{transform:'translateY(0)',easing:'cubic-bezier(.35,0,.52,1)',offset:0},{transform:'translateY('+(end-6)+'%)',offset:.92,easing:'ease-out'},{transform:'translateY('+end+'%)'}],{duration:1130+i*400});
    await anim.finished.catch(()=>{});
   }
   clickFX(i);fill(i,[n])
@@ -177,7 +175,7 @@ async function roll(only=-1){
  }catch{start();$('#toast').textContent='抽選できませんでした。もう一度お試しください。'
  }finally{busy=false;controls.forEach(x=>x.removeAttribute('aria-disabled'));document.body.classList.remove('running')}
 }
-spin.onclick=()=>roll();reels.forEach((r,i)=>{r.onclick=()=>roll(i);r.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();roll(i)}}});
+spin.onclick=roll;
 // フォーカス枠はTabキーで操作しているときだけ出す
 addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('keys')},true);
 addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'),true);

@@ -7,7 +7,7 @@ new Function(page.split('<script>')[1].split('</script>')[0])
 for(const [i,a] of [ [0],...pools,[0] ].entries())for(let j=0;j<a.length;j++)assert(read('public/'+i+'-'+j+'.bin').length>8)
 const env={RESULT_KEY:crypto.randomUUID(),ASSETS:{fetch:url=>new Response(read('public'+new URL(url).pathname))}}
 const call=(path,opts)=>worker.fetch(new Request('https://gekijoban.ebii.net'+path,opts),env)
-const {token,ids}=await (await call('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"only":-1}'})).json()
+const {token,ids}=await (await call('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json()
 const path='/r/'+token
 const html=await (await call(path)).text()
 assert(html.includes(path+'.png'))

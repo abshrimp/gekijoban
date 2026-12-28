@@ -54,10 +54,10 @@ export default {async fetch(req,env){
  if(path==='/draw'&&req.method==='POST'){
  if(req.headers.get('Content-Type')!=='application/json'||Number(req.headers.get('content-length'))>200)return bad()
  const input=await req.json().catch(()=>null)
- if(!input||![-1,0,1,2].includes(input.only))return bad()
+ if(!input)return bad()
  const old=input.token?await open(key,input.token):initial
  if(!old)return bad()
- const ids=old.map((x,i)=>input.only===-1||input.only===i?draw(pools[i].length,x):x)
+ const ids=old.map((x,i)=>draw(pools[i].length,x))
  return Response.json({ids,token:await seal(key,ids)},{headers:{'Cache-Control':'no-store'}})
  }
  if(!['GET','HEAD'].includes(req.method))return bad()
