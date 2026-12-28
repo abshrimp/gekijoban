@@ -160,11 +160,13 @@ function publish(){
 }
 function start(){ids.forEach((n,i)=>fill(i,[n]));publish()}
 function pick(i,skip){const n=Math.floor(Math.random()*(pools[i].length-1));return n>=skip?n+1:n}
+// /?mode=demo では決まった結果を順番に出し、回数の計測には入れない
+const demo=new URLSearchParams(location.search).get('mode')==='demo';let turn=0;
 async function roll(){
  if(busy)return;wake();busy=true;clearTimeout(autoTimer);$('#toast').textContent='';document.body.classList.add('running');
  const controls=[...reels,spin,copy,tell,play];controls.forEach(x=>x.setAttribute('aria-disabled','true'));reels.forEach(r=>r.removeAttribute('href'));
  try{
- const res=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:AbortSignal.timeout(12000)});
+ const res=await fetch('/draw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(demo?{token,demo:turn}:{token}),signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Error();
  const {ids:next,token:newToken}=await res.json();
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)motor(1.93);
@@ -184,7 +186,7 @@ async function roll(){
  }));
  ids=next;
  token=newToken;publish();queueFilm();
- gtag('event','slot_spin');
+ if(demo)turn++;else gtag('event','slot_spin');
  }catch{start();$('#toast').textContent='抽選できませんでした。もう一度お試しください。'
  }finally{busy=false;if(!reels[0].href)publish();controls.forEach(x=>x.removeAttribute('aria-disabled'));document.body.classList.remove('running')}
 }
@@ -346,8 +348,9 @@ const looks={
 const rgb=h=>{h=h.slice(1);if(h.length<6)h=[...h].map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)};
 // 副題の元になった映画の雰囲気に合わせる。結果ごとに決まるので、共有先でも同じ見た目になる
 function themeOf(){
- const guess=name=>/コナン|ルパン|HUNTER|コードギアス/.test(name)?'mystery':/ドラえもん|しんちゃん|アンパンマン|妖怪|ONE_PIECE|トトロ|ポニョ/.test(name)?'adventure':/ドラゴンボール|ガンダム|ゲノセクト|ゼクロム|ボルケニオン|ミュウツー/.test(name)?'battle':/ポケット|ジラーチ|ハウル|まどか|千尋|アリエッティ|錬金術師/.test(name)?'fantasy':'gold';
- const [p,n]=[1,2].map(i=>guess(wiki[i][ids[i]]||pools[i][ids[i]])),k=(ids[0]*7+ids[1]*3+ids[2])%10;
+ const guess=name=>/業火/.test(name)?'battle':/コナン|ルパン|HUNTER|コードギアス/.test(name)?'mystery':/ドラえもん|しんちゃん|アンパンマン|妖怪|ONE_PIECE|トトロ|ポニョ/.test(name)?'adventure':/ドラゴンボール|ガンダム|ゲノセクト|ゼクロム|ボルケニオン|ミュウツー/.test(name)?'battle':/ポケット|ジラーチ|ハウル|まどか|千尋|アリエッティ|錬金術師/.test(name)?'fantasy':'gold';
+ const [p,n]=[1,2].map(i=>guess(wiki[i][ids[i]]||pools[i][ids[i]])),k=(ids[0]*1+ids[1]*3+ids[2])%10;
+ if(p==='battle'&&/業火/.test(pools[1][ids[1]]))return p;
  return k<6?n:k<8?p:Object.keys(looks)[(ids[0]+ids[1])%5]
 }
 let look=looks.gold;

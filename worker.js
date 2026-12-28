@@ -1,5 +1,8 @@
 import pools from './pools.json' with {type:'json'}
+import demoList from './demo.json' with {type:'json'}
 const initial=[23,17,9]
+// /?mode=demo で「回す」を押すと demo.json の順に出る（最後まで行くと最初に戻る）
+const demo=demoList.map(a=>a.map((x,i)=>pools[i].indexOf(x)))
 const enc=s=>new TextEncoder().encode(s)
 const b64=b=>btoa(String.fromCharCode(...b)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
 // 共有IDは英数字6文字。作品番号22ビット（8+7+7）に検査用の0を12ビット足し、鍵付きのFeistel変換で並べ替える
@@ -76,7 +79,7 @@ export default {async fetch(req,env){
  if(!input)return bad()
  const old=input.token?await open(String(input.token)):initial
  if(!old)return bad()
- const ids=old.map((x,i)=>draw(pools[i].length,x))
+ const ids=Number.isInteger(input.demo)&&input.demo>=0?demo[input.demo%demo.length]:old.map((x,i)=>draw(pools[i].length,x))
  return Response.json({ids,token:await seal(mac,ids)},{headers:{'Cache-Control':'no-store'}})
  }
  if(!['GET','HEAD'].includes(req.method))return bad()
