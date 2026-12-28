@@ -87,7 +87,7 @@ export default {async fetch(req,env){
  const given=m?.[1]||'',ids=given?await open(given):pools.map(p=>draw(p.length))
  if(!ids)return bad()
  if(m?.[2])return png(asset,ids)
- const token=await seal(mac,ids),url=origin+'/'+(given?token:''),img=given?url+'.png':origin+'/top.jpg'
+ const token=await seal(mac,ids),url=origin+'/'+(given?token:''),img=given?url+'.png':origin+'/top.jpg?2'
  // トップは特定の作品名を出さず、サイト名と専用の画像にする
  const title=!given?'劇場版スロット':'劇場版 '+pools[0][ids[0]]+' '+pools[1][ids[1]]+pools[2][ids[2]]
  const html=await (await asset('page.txt')).text()
