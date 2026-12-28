@@ -153,7 +153,7 @@ function bulbs(){
 }
 function publish(){
  const text=title();$('#live').textContent=text;
- reels.forEach((r,i)=>{const name=wiki[i][ids[i]]||pools[i][ids[i]];r.href='https://ja.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));r.title=name.replaceAll('_',' ')+'（Wikipedia）';r.setAttribute('aria-label',pools[i][ids[i]]+'の元作品をWikipediaで開く')});
+ reels.forEach((r,i)=>{const name=wiki[i][ids[i]]||pools[i][ids[i]];r.href='https://ja.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));r.title=name.replaceAll('_',' ')+'（Wikipedia）';r.setAttribute('aria-label','「'+pools[i][ids[i]]+'」の元作品をWikipediaで開く')});
  const intent=new URL('https://x.com/intent/post');intent.searchParams.set('text',text+'\n#劇場版スロット');
  intent.searchParams.set('url',location.origin+'/'+token);
  postUrl=intent.href;play.hidden=!token;
@@ -295,7 +295,7 @@ const cuts=[.15,1.8,2.65,3.5,3.8],filmLength=8;
 const looks={
  mystery:{m:['#fff3c4','#ffd34d'],w:['#a5ecff','#2f8bff'],p:['#ff8a5c','#d90d31'],n:['#fff685','#ff9a08'],line:['#fff3d6','#0d1550'],edge:[.03,.078],skew:0,
   glow:[.22,.48,1],spark:[1,.35,.3],sky:[.04,.10,.34],low:[.02,.03,.12],mid:[.2,.3,.75],high:[1,.97,.86],ground:[.008,.01,.035]},
- adventure:{m:['#fff48a','#ffae0d'],w:['#fff48a','#ff8c1a'],p:['#6fdcff','#1470e8'],n:['#ff9675','#ec2440'],multi:[['#6bdcff','#1272ea'],['#ff9674','#ec2440'],['#fff47a','#ffab00'],['#b4f060','#18a04a'],['#ffc163','#fb6a10'],['#ffa6da','#ea3f95']],line:['#fff8e2','#14307f'],edge:[.04,.09],skew:0,play:1,
+ adventure:{m:['#fff48a','#ffae0d'],w:['#fff48a','#ff8c1a'],p:['#6fdcff','#1470e8'],n:['#ff9675','#ec2440'],multi:[['#6bdcff','#1272ea'],['#ff9674','#ec2440'],['#fff47a','#ffab00'],['#b4f060','#18a04a'],['#ffc163','#fb6a10'],['#ffa6da','#ea3f95']],line:['#fff8e2','#14307f'],edge:[.04,.09],skew:0,
   glow:[1,.86,.45],spark:[1,.4,.6],sky:[.05,.42,1.25],low:[.03,.07,.25],mid:[.25,.45,.95],high:[1,.98,.88],ground:[.03,.20,.10],day:1},
  battle:{m:['#ffe98a','#ffb01f'],w:['#ffd08a','#f2441d'],p:['#fff58a','#ff7d05'],n:['#ffe34f','#e80f22'],line:['#2b0407','#ffc936'],wall:'#a32a0a',both:1,edge:[.036,.066],skew:.13,
   glow:[1,.3,.07],spark:[1,.8,.2],sky:[.24,.03,.05],low:[.12,.01,.01],mid:[.75,.2,.05],high:[1,.92,.6],ground:[.02,.004,.006]},
@@ -612,9 +612,9 @@ function spectacle(){
    if(k===0&&!calm){const wait=.12+Math.abs(g.u)*.75+(g.row?.22:0),q=settle((s-wait)*4.2);a=ease(0,.4,s-wait);z=-.9*(1-q);spin=(1-q)*g.u*1.5}
    if(k===3&&g.row<2&&!calm){const wait=.42+(g.row?.16:0)+Math.abs(g.u)*.3,q=settle((s-wait)*7);a=ease(0,.22,s-wait);z=.55*(1-q)}
    if(a<=0)continue;
-   const [tu,tv]=slots.get(g.ch),r=g.s*CELL/EM/2,co=Math.cos(spin),si=Math.sin(spin),e=.5/CELL,play=look.play&&(g.part==='p'||g.part==='n')?1:0,lean=play*[.07,-.05,.03,-.08,.06][g.i%5],hop=play*[.02,-.025,.01,.03,-.02][g.i%5]*g.s,cl=Math.cos(lean),sl=Math.sin(lean);
-   const paint=(look.multi&&play?look.multi[g.i%look.multi.length]:look[g.part]).map(rgb);
-   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=(i*cl-j*sl+j*look.skew)*r,Y=(i*sl+j*cl)*r,h=(j+1)/2*1.36-.18;return [...project(g.x+X*co,g.y+hop+Y,z+X*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a+(!look.both&&(g.part==='m'||g.part==='w')?2:0),...paint[1].map((v,q)=>v+(paint[0][q]-v)*h)]});
+   const [tu,tv]=slots.get(g.ch),r=g.s*CELL/EM/2,co=Math.cos(spin),si=Math.sin(spin),e=.5/CELL;
+   const paint=(look.multi&&(g.part==='p'||g.part==='n')?look.multi[g.i%look.multi.length]:look[g.part]).map(rgb);
+   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=(i+j*look.skew)*r,Y=j*r,h=(j+1)/2*1.36-.18;return [...project(g.x+X*co,g.y+Y,z+X*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a+(!look.both&&(g.part==='m'||g.part==='w')?2:0),...paint[1].map((v,q)=>v+(paint[0][q]-v)*h)]});
    verts.push(...v[0],...v[1],...v[2],...v[0],...v[2],...v[3])
   }
   const land=k===3?1:0,L=land?[turn*.05,-.60]:k?[turn*(k===1?-.55:.55)*Math.min(1,aspect),.12]:[0,.03];
