@@ -17,7 +17,7 @@
 | `worker.js` | 抽選、共有リンクの発行と読み取り、OGP 画像の合成 |
 | `pools.json` | 抽選対象の一覧 |
 | `public/数字-数字.bin` | OGP 画像の部品（生成済み） |
-| `public/se.bin` | 効果音7つを1つにまとめたもの |
+| `public/se.bin` | 予告編の効果音6つを1つにまとめたもの |
 | `generate.py` | OGP 画像の部品を作り直すスクリプト |
 | `check.mjs` | 抽選・共有・画像・不正な URL の自動テスト |
 
@@ -95,7 +95,7 @@ Google タグ マネージャー（`GTM-PWZN53G5`）を読み込みます。抽�
 ## 出典とライセンス
 
 - 作品名と副題は、[メディア芸術データベース](https://github.com/mediaarts-db/dataset)と日本語版 Wikipedia をもとに選定・加工しました。
-- 効果音は[効果音ラボ](https://soundeffect-lab.info/)の素材です。リール回転音などは、ブラウザ上で合成しています。素材の再配布は禁止されているため、`se.bin` を取り出して配布しないでください。
+- 効果音は[効果音ラボ](https://soundeffect-lab.info/)の素材です。リールの回転音と停止音などは、ブラウザ上で合成しています。素材の再配布は禁止されているため、`se.bin` を取り出して配布しないでください。
 - フォントは Noto Serif CJK JP のサブセットです。ライセンスは [OFL.txt](OFL.txt) を参照してください。
 
 作成者: [@s__hrimp](https://x.com/s__hrimp)

@@ -244,8 +244,8 @@ function fx(bus,type,delay,len,start,end,vol,attack=.003,pan=0){
  p.pan.value=pan;g.connect(p).connect(bus);
  if(n)src.start(t,Math.random()*(4-len));else src.start(t);src.stop(t+len+.01)
 }
-// 効果音（効果音ラボ）。7つを se.bin 1つにまとめてあり、[開始秒, 長さ] で切り出す。読めなければ合成音だけで鳴らす
-const clips={stop:[0.0,0.75],impact1:[0.87,1.7],impact2:[2.69,2.15],impact3:[4.946,3.2],buun:[8.266,3.3],metal:[11.686,2.2],shine:[14.006,5.5]};
+// 効果音（効果音ラボ）。6つを se.bin 1つにまとめてあり、[開始秒, 長さ] で切り出す。読めなければ合成音だけで鳴らす
+const clips={impact1:[0.0,1.7],impact2:[1.82,2.15],impact3:[4.076,3.2],buun:[7.396,3.3],metal:[10.816,2.2],shine:[13.136,5.5]};
 let sprite;
 const loadSound=async()=>{
  try{
@@ -272,7 +272,6 @@ function clip(bus,name,t,vol=1,pan=0,rate=1,cut=0){
  p.pan.value=pan;src.connect(g).connect(p).connect(bus);src.start(at,from+skip,len-skip);return true
 }
 function clickFX(i){
- if(clip(master,'stop',.012,1.25,(i-1)*.42,1+(i-1)*.06))return fx(master,'triangle',0,.19,310+i*47,70,.2,.002,(i-1)*.42);
  const pan=(i-1)*.42;
  fx(master,'noise',0,.11,3800,500,.37,.002,pan);
  fx(master,'triangle',0,.19,310+i*47,70,.38,.002,pan);
