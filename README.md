@@ -16,7 +16,8 @@
 | `public/page.txt` | 画面の HTML・CSS・JavaScript（フォント埋め込み） |
 | `worker.js` | 抽選、共有リンクの発行と読み取り、OGP 画像の合成 |
 | `pools.json` | 抽選対象の一覧 |
-| `public/数字-数字.bin` | OGP 画像の部品（生成済み） |
+| `public/数字-数字.bin` | 共有リンクの OGP 画像の部品（生成済み） |
+| `public/top.jpg` | トップページの OGP 画像 |
 | `public/se.bin` | 予告編の効果音6つを1つにまとめたもの |
 | `generate.py` | OGP 画像の部品を作り直すスクリプト |
 | `check.mjs` | 抽選・共有・画像・不正な URL の自動テスト |

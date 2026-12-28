@@ -30,3 +30,6 @@ assert(page.includes("fetch('/se.bin?"+createHash('sha256').update(read('public/
 const tops=await Promise.all(Array.from({length:5},async()=>JSON.parse((await (await call('/')).text()).match(/let (\{ids,token\})=(\{.*?\}),busy/)[2])))
 assert(new Set(tops.map(t=>t.token)).size>1)
 assert((await (await call('/'+tops[0].token)).text()).includes(JSON.stringify(tops[0])))
+const top=await (await call('/')).text()
+assert(top.includes('<meta property="og:title" content="劇場版スロット">')&&top.includes('content="https://gekijoban.ebii.net/top.jpg"'))
+assert.equal((await call('/top.jpg')).headers.get('content-type'),'image/jpeg')
