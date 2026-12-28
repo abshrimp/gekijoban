@@ -381,14 +381,19 @@ function wrap(a,w,h,max,lead=1.12,prefer=-1){
  if(max>1)for(let i=1;i<a.length;i++){test([a.slice(0,i),a.slice(i)]);if(max>2)for(let j=i+1;j<a.length;j++)test([a.slice(0,i),a.slice(i,j),a.slice(j)])}
  return best
 }
-function place(lines,size,top,out,row,{lead=1.12,track=0}={}){
+// 縦画面用。改行せず1行に収める。字が small より小さくなる長さなら、横幅を最大66%まで縮めた長体にする
+function single(a,w,h,small){
+ const size=w/measure([a].flat()),k=Math.max(.66,Math.min(1,size/small));
+ return {size:Math.min(h,size/k),lines:[a],k}
+}
+function place(lines,size,top,out,row,{lead=1.12,track=0,k:sx=1}={}){
  lines.forEach((line,k)=>{
-  const width=measure(line)*size+(line.length-1)*track*size;
+  const width=measure(line)*size*sx+(line.length-1)*track*size;
   let x=-width/2;
   const y=top-size/2-k*size*lead;
   for(const g of line){
-   const w=advance(g)*size;
-   if(g.ch.trim())out.push({ch:g.ch,x:x+w/2,y:y-(1-g.s)*size*.34,s:g.s*size,row,part:g.part,i:g.i,u:(x+w/2)/Math.max(.01,width)});
+   const w=advance(g)*size*sx;
+   if(g.ch.trim())out.push({ch:g.ch,x:x+w/2,y:y-(1-g.s)*size*.34,s:g.s*size,sx,row,part:g.part,i:g.i,u:(x+w/2)/Math.max(.01,width)});
    x+=w+track*size
   }
  });
@@ -398,22 +403,22 @@ function place(lines,size,top,out,row,{lead=1.12,track=0}={}){
 function compose(aspect){
  const [work,pre,noun]=pools.map((p,i)=>p[ids[i]]),W=aspect*2,tall=aspect<.9,wide=Math.min(W*.88,3.1);
  const one=(text,h,max,part)=>{
-  const a=weigh(text,false,part),f=wrap(a,wide*.87,h,max,1.08),size=Math.min(f.size,.78),out=[];
-  place(f.lines,size,size*(1+(f.lines.length-1)*1.08)/2,out,0,{lead:1.08});return out
+  const a=weigh(text,false,part),f=tall?single(a,W*.8,h,.15):wrap(a,wide*.87,h,max,1.08),size=Math.min(f.size,.78),out=[];
+  place(f.lines,size,size*(1+(f.lines.length-1)*1.08)/2,out,0,{lead:1.08,k:f.k});return out
  };
- const first=[],wa=weigh(work),wf=wrap(wa,wide*.92,tall?.62:.5,tall?3:2,1.16),ws=Math.min(wf.size,tall?.24:.3);
+ const first=[],wa=weigh(work),wf=tall?single(wa,W*.84,.24,.1):wrap(wa,wide*.92,.5,2,1.16),ws=Math.min(wf.size,tall?.24:.3);
  const wh=ws*(1+(wf.lines.length-1)*1.16),small=Math.min(.115,ws*.62,W*.1);
  let y=(wh+small*1.75)/2;
  place([weigh('劇場版',false,'m')],small,y,first,0,{track:.62});
- place(wf.lines,ws,y-small*1.75,first,1,{lead:1.16});
+ place(wf.lines,ws,y-small*1.75,first,1,{lead:1.16,k:wf.k});
  const lead=1.02+look.edge[1]*1.3,last=[],head=weigh(pre,true,'p'),body=weigh(noun,false,'n',head.length),all=[...head,...body];
- const tf=wrap(all,wide,tall?.9:.84,tall?3:2,lead,head.length),ts=Math.min(tf.size,tall?.4:.47);
- const lf=wrap(wa,wide*.86,tall?.34:.2,tall?2:1,1.14),ls=Math.min(lf.size,tall?.15:.165,ts*.6),lm=Math.min(.085,ls*.66);
+ const tf=tall?single(all,W*.92,.3,.105):wrap(all,wide,.84,2,lead,head.length),ts=Math.min(tf.size,tall?.4:.47);
+ const lf=tall?single(wa,W*.8,.13,.07):wrap(wa,wide*.86,.2,1,1.14),ls=Math.min(lf.size,tall?.13:.165,ts*(tall?.86:.6)),lm=Math.min(.085,ls*.66);
  const th=ts*(1+(tf.lines.length-1)*lead),lh=ls*(1+(lf.lines.length-1)*1.14),gap=Math.max(ts*.17,ls*.42);
  y=(th+lh+lm*1.75+gap)/2+.075;
  place([weigh('劇場版',false,'m')],lm,y,last,0,{track:.7});
- y=place(lf.lines,ls,y-lm*1.75,last,1,{lead:1.14,track:.03});
- place(tf.lines,ts,y-gap,last,2,{lead});
+ y=place(lf.lines,ls,y-lm*1.75,last,1,{lead:1.14,track:tall?0:.03,k:lf.k});
+ place(tf.lines,ts,y-gap,last,2,{lead,k:tf.k});
  return [first,one(pre,.95,tall?3:2,'p'),one(noun,1.12,tall?3:2,'n'),last]
 }
 const noiseGL=`
@@ -614,7 +619,7 @@ function spectacle(){
    if(a<=0)continue;
    const [tu,tv]=slots.get(g.ch),r=g.s*CELL/EM/2,co=Math.cos(spin),si=Math.sin(spin),e=.5/CELL;
    const paint=(look.multi&&(g.part==='p'||g.part==='n')?look.multi[g.i%look.multi.length]:look[g.part]).map(rgb);
-   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=(i+j*look.skew)*r,Y=j*r,h=(j+1)/2*1.36-.18;return [...project(g.x+X*co,g.y+Y,z+X*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a+(!look.both&&(g.part==='m'||g.part==='w')?2:0),...paint[1].map((v,q)=>v+(paint[0][q]-v)*h)]});
+   const v=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=(i*g.sx+j*look.skew)*r,Y=j*r,h=(j+1)/2*1.36-.18;return [...project(g.x+X*co,g.y+Y,z+X*si),tu+(i>0?1-e:e)/8,tv+(j>0?e:1-e)/rows,a+(!look.both&&(g.part==='m'||g.part==='w')?2:0),...paint[1].map((v,q)=>v+(paint[0][q]-v)*h)]});
    verts.push(...v[0],...v[1],...v[2],...v[0],...v[2],...v[3])
   }
   const land=k===3?1:0,L=land?[turn*.05,-.60]:k?[turn*(k===1?-.55:.55)*Math.min(1,aspect),.12]:[0,.03];
