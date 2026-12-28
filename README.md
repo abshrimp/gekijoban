@@ -1,27 +1,99 @@
 # 劇場版スロット
 
-公開先 https://gekijoban.ebii.net
+3つのリールで、架空の映画タイトルを作るスロットです。全588,528通り。回すと、約8秒の予告編が流れます。
 
-## Cloudflare Workers Builds
+公開先: https://gekijoban.ebii.net
 
-1. このディレクトリの中身を GitHub の main に push します。wrangler.toml がリポジトリ直下にあることを確認してください。旧版から移行する場合は .github/workflows/deploy.yml もリポジトリから削除します。
-2. Cloudflare の Workers & Pages で Create application → GitHub から接続します。既存の gekijoban-slot がある場合はその Settings → Builds → Connect を使います。
-3. Worker 名は gekijoban-slot、本番ブランチは main、ルートはリポジトリ直下、Build command は node check.mjs、Deploy command は npx wrangler deploy にします。ebii.net のゾーンを管理するアカウントを使います。
-4. 初回のみ Worker の Settings → Variables and Secrets に Secret として RESULT_KEY を保存し Deploy します。ビルド変数には設定しません。未設定時は HTTP 503 になります。新規の鍵は Mac で openssl rand -hex 32 | tr -d '\n' | pbcopy でコピーできます。既存の鍵がある場合は変更しないでください。
-5. 以降 main に push すると自動で検証と公開が行われます。
+- **1行目**: アニメ・漫画の作品名（144件）
+- **2・3行目**: 映画の副題を前半（67件）と後半（61件）に分けたもの
+- 各行を押すと、元作品の日本語版 Wikipedia が開きます
+- 「Xでシェア」で、同じ結果を開ける短いリンク付きの投稿画面が開きます
+
+## 構成
+
+| ファイル | 内容 |
+|---|---|
+| `public/page.txt` | 画面の HTML・CSS・JavaScript（フォント埋め込み） |
+| `worker.js` | 抽選、共有リンクの発行と読み取り、OGP 画像の合成 |
+| `pools.json` | 抽選対象の一覧 |
+| `public/*.bin` | OGP 画像の部品（生成済み） |
+| `generate.py` | OGP 画像の部品を作り直すスクリプト |
+| `check.mjs` | 抽選・共有・画像・不正な URL の自動テスト |
 
 ## ローカル開発
 
-Node.js 24 で npm ci を実行します。node check.mjs で抽選・共有・画像・不正な URL をテストします。初回だけ printf 'RESULT_KEY=%s\n' "$(openssl rand -hex 32)" > .dev.vars を実行し npm run dev で確認します。これはローカル専用の鍵です。
+Node.js 24 を使います。
 
-ブラウザ用 HTML、CSS、JS は public/page.txt に含まれ、INITIAL_STATE は worker.js が差し替えます。pools.json の既存項目の順番は共有リンクの再現に必要です。OGP 素材は生成済みです。再生成には Python と Pillow で python3 generate.py を実行します。フォントのライセンスは OFL.txt を参照してください。
+```sh
+npm ci
+printf 'RESULT_KEY=%s\n' "$(openssl rand -hex 32)" > .dev.vars  # 初回だけ。ローカル専用の鍵
+npm run dev
+```
 
-抽選時には効果音を含む予告編を再生します。共有 URL を開いたときは上映せず、共有された結果を表示した状態で URL をトップ（/）に置き換えます。予告編は再生ボタンで見られます。自動再生は右上の「？」から変更できます。端末で視差効果の軽減を指定している場合は手動再生になります。
+変更したら `node check.mjs` でテストします。
 
-予告編は約8秒で、作品名→副題の前半→後半→暗転→完成ロゴの順に進みます。カットの時刻は public/page.txt の cuts、全体の長さは filmLength、配色と縁取りは looks で変更できます（副題の元になった映画の雰囲気から themeOf が選びます）（効果音も cuts に連動します）。描画は WebGL2 です。使えない環境では文字だけの簡易表示、視差効果を軽減している場合は完成ロゴの静止画になります。
+## 公開
 
-各行を押すと元作品の日本語版 Wikipedia が開きます。記事名は public/page.txt の wiki に pools と同じ順番で入っています（0 は表示名がそのまま記事名）。作品を追加するときは両方に追加してください。
+`main` に push すると、Cloudflare Workers Builds が検証と公開を自動で行います。
 
-共有 URL は「/」と英数字6文字です。RESULT_KEY から作るため、鍵を変えると過去のリンクは開けなくなります。以前の /r/ 形式も引き続き開けます。
+初めて設定するときの手順:
 
-Google タグ マネージャー（GTM-PWZN53G5）を読み込み、抽選が成功するたびに GA4 へ slot_spin イベントを送ります。
+1. Cloudflare の Workers & Pages で、このリポジトリを接続します。`ebii.net` のゾーンを管理するアカウントを使います。
+2. 次のとおり設定します。
+
+   | 項目 | 値 |
+   |---|---|
+   | Worker 名 | `gekijoban-slot` |
+   | 本番ブランチ | `main` |
+   | ルート | リポジトリ直下 |
+   | Build command | `node check.mjs` |
+   | Deploy command | `npx wrangler deploy` |
+
+3. Worker の Settings → Variables and Secrets に、Secret として `RESULT_KEY`（32文字以上）を登録します。ビルド変数ではありません。未設定だと HTTP 503 になります。鍵は `openssl rand -hex 32` で作れます。
+
+> [!WARNING]
+> `RESULT_KEY` は変更しないでください。共有リンクはこの鍵から作るため、変えると過去のリンクがすべて開けなくなります。
+
+## 作品を追加する
+
+1. `pools.json` の各リストの**末尾**に追加します。途中に入れたり並べ替えたりすると、過去の共有リンクの結果が変わります。上限は順に 256・128・128 件です。
+2. `public/page.txt` の `pools` と `wiki` にも、同じ順番で追加します。`wiki` は Wikipedia の記事名で、表示名と同じなら `0` です。
+3. フォントは使う文字だけを埋め込んでいます。新しい文字が増えるときは、`title.otf` と `page.txt` の埋め込みフォントに、その文字があるか確認します。
+4. `python3 generate.py` で OGP 画像の部品を作り直します（Python と Pillow が必要）。
+5. 画面とこのファイルにある「全588,528通り」を更新します。
+6. `node check.mjs` でテストします。
+
+## 仕様
+
+### 共有リンク
+
+- URL は `/` と英数字6文字です。
+- 開くと、共有された結果を表示し、URL をトップ（`/`）に置き換えます。予告編は自動では流れません。
+- 以前の `/r/` で始まる長いリンクも開けます。
+
+### 予告編
+
+作品名 → 副題の前半 → 後半 → 暗転 → 完成ロゴの順に進みます。`public/page.txt` の次の値で調整できます。
+
+| 名前 | 内容 |
+|---|---|
+| `cuts` | カットの時刻（効果音も連動） |
+| `filmLength` | 全体の長さ |
+| `looks` | 配色と縁取り |
+| `themeOf` | 配色の選び方（副題の元になった映画に合わせる） |
+
+- 縦長の画面では、作品名と副題をそれぞれ1行に収めます。長いものは字の横幅を縮めます。
+- 自動再生は、右上の「？」から切り替えられます。
+- 端末で視差効果を減らす設定にしている場合、自動再生はせず、再生すると完成ロゴの静止画になります。
+- WebGL2 が使えない環境では、文字だけの簡易表示になります。
+
+### アクセス計測
+
+Google タグ マネージャー（`GTM-PWZN53G5`）を読み込みます。抽選が成功するたびに、GA4 へ `slot_spin` イベントを送ります。
+
+## 出典とライセンス
+
+- 作品名と副題は、[メディア芸術データベース](https://github.com/mediaarts-db/dataset)と日本語版 Wikipedia をもとに選定・加工しました。
+- フォントは Noto Serif CJK JP のサブセットです。ライセンスは [OFL.txt](OFL.txt) を参照してください。
+
+作成者: [@s__hrimp](https://x.com/s__hrimp)
