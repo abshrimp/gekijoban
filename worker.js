@@ -89,7 +89,9 @@ export default {async fetch(req,env){
  const token=given?await seal(mac,ids):''
  const url=origin+'/'+token,img=token?url+'.png':origin+'/card.png'
  const title='劇場版 '+pools[0][ids[0]]+' '+pools[1][ids[1]]+pools[2][ids[2]]
+ // トップは開くたびに違う結果を表示する。検索やSNSに出る題名と画像は固定のまま
+ const first=pools.map(p=>draw(p.length)),state=given?{ids,token}:{ids:first,token:await seal(mac,first)}
  const html=await (await asset('page.txt')).text()
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
- return new Response(html.replace('INITIAL_STATE',JSON.stringify({ids,token})).replace('<meta property="og:title" content="劇場版スロット">',`<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}"><meta name="twitter:title" content="${esc(title)}">`),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}})
+ return new Response(html.replace('INITIAL_STATE',JSON.stringify(state)).replace('<meta property="og:title" content="劇場版スロット">',`<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}"><meta name="twitter:title" content="${esc(title)}">`),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}})
 }}

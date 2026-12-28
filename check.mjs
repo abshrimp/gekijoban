@@ -26,3 +26,7 @@ assert.equal((await call('/r/'+legacy+'.png')).status,200)
 assert((await (await call('/se.bin')).arrayBuffer()).byteLength>1e5)
 // 効果音を差し替えたら URL の番号も変える（ブラウザに残った古いファイルとのずれを防ぐ）
 assert(page.includes("fetch('/se.bin?"+createHash('sha256').update(read('public/se.bin')).digest('hex').slice(0,8)+"')"))
+// トップは毎回ランダムな結果で、その共有リンクも正しい
+const tops=await Promise.all(Array.from({length:5},async()=>JSON.parse((await (await call('/')).text()).match(/let (\{ids,token\})=(\{.*?\}),busy/)[2])))
+assert(new Set(tops.map(t=>t.token)).size>1)
+assert((await (await call('/'+tops[0].token)).text()).includes(JSON.stringify(tops[0])))
