@@ -80,6 +80,7 @@ export default {async fetch(req,env){
  return Response.json({ids,token:await seal(mac,ids)},{headers:{'Cache-Control':'no-store'}})
  }
  if(!['GET','HEAD'].includes(req.method))return bad()
+ if(path==='/se.bin')return new Response((await asset('se.bin')).body,{headers:{'Content-Type':'application/octet-stream','Cache-Control':'public,max-age=604800'}})
  const m=path.match(/^\/(?:r\/(?=[\w-]{42}(?:\.|$)))?([0-9A-Za-z]{6}|[\w-]{42})(\.png)?$/)
  if(!m&&path!=='/'&&path!=='/card.png')return bad()
  const given=m?.[1]||'',ids=given?await open(given):initial

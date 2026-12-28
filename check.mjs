@@ -22,3 +22,4 @@ const old=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-25
 const legacy=Buffer.from([...iv,...new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},old,new Uint8Array(ids)))]).toString('base64url')
 assert((await (await call('/r/'+legacy)).text()).includes(JSON.stringify({ids,token})))
 assert.equal((await call('/r/'+legacy+'.png')).status,200)
+assert((await (await call('/se.bin')).arrayBuffer()).byteLength>1e5)
